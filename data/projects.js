@@ -130,28 +130,30 @@
       title: "Auto Payment Android",
       tagline: "Android notification listener companion for Auto Payment.",
       description:
-        "Listens to incoming bank/e-wallet credit notifications on the merchant's phone, extracts web order codes and amounts, and posts them to auto-payment's webhook with retry and automated APK CI.",
+        "Material 3 Jetpack Compose companion app that reads incoming bank credit notifications on-device, persists them to SQLite, and posts webhooks to auto-payment with automatic retry sync.",
       category: "desktop-media",
       language: "Kotlin",
       langColor: "#7f52ff",
       branch: "main",
-      hasDedicatedDocs: false,
+      hasDedicatedDocs: true,
       hasReleases: true,
-      tags: ["android", "kotlin", "payment", "notification", "webhook", "auto-payment"]
+      badge: "Material 3 · v1.1.0 · APK",
+      tags: ["android", "kotlin", "payment", "notification", "webhook", "auto-payment", "compose"]
     },
     {
       repo: "my-cam-control",
       title: "My Cam Control",
       tagline: "RTSP IP camera control, EZVIZ LAN discovery & FFmpeg timelapse worker.",
       description:
-        "Python worker with MySQL action queue for discovering EZVIZ/RTSP IP cameras on LAN, validating frames with FFmpeg, and recording H.264/H.265 timelapse videos.",
+        "Python automation worker with concurrent LAN RTSP discovery, MySQL action queue, multi-strategy frame capture & sharpness validation, and H.264/H.265 FFmpeg timelapse encoding.",
       category: "desktop-media",
       language: "Python",
       langColor: "#3572a5",
       branch: "master",
-      hasDedicatedDocs: false,
+      hasDedicatedDocs: true,
       hasReleases: false,
-      tags: ["rtsp", "ezviz", "camera", "ffmpeg", "timelapse", "python", "iot"]
+      badge: "RTSP · FFmpeg · MySQL",
+      tags: ["rtsp", "ezviz", "camera", "ffmpeg", "timelapse", "python", "iot", "mysql"]
     },
     {
       repo: "AI_Model",
@@ -202,13 +204,14 @@
       title: "Document to Markdown",
       tagline: "Local zero-config PDF, image & Excel to AI/RAG-ready Markdown CLI.",
       description:
-        "Converts PDFs, scanned images, and Excel (.xlsx) spreadsheets into clean Markdown locally using PaddleOCR, PP-Structure, and Tesseract — designed for LLM and RAG pipelines.",
+        "Converts PDFs, scanned images, and Excel (.xlsx) spreadsheets into clean Markdown locally using PyMuPDF, PaddleOCR, PP-StructureV3, and Tesseract — designed for LLM and RAG pipelines.",
       category: "backend-net",
       language: "Python",
       langColor: "#3572a5",
       branch: "main",
-      hasDedicatedDocs: false,
-      hasReleases: false,
+      hasDedicatedDocs: true,
+      hasReleases: true,
+      badge: "PaddleOCR · CLI + API",
       tags: ["ocr", "pdf", "markdown", "rag", "llm", "paddleocr", "excel", "python"]
     },
     {

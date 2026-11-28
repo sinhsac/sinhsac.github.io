@@ -19,14 +19,17 @@ This repository powers both the main portal and the shared navigation shell load
 
 ## Dedicated Per-Repository Guide Sites
 
-Each flagship repository publishes its own static guide from `main` → `/docs` and inherits the unified menu and theme from `https://sinhsac.github.io/assets/`:
+Each flagship repository publishes its own static guide from `/docs` and inherits the unified menu and theme from `https://sinhsac.github.io/assets/`:
 
 - **[Where Is My PDF](https://sinhsac.github.io/where-is-my-pdf/)**
 - **[Auto Payment](https://sinhsac.github.io/auto-payment/)**
+- **[Auto Payment Android](https://sinhsac.github.io/auto-payment-android/)**
 - **[Immich Life Timeline](https://sinhsac.github.io/immich-life-timeline/)**
 - **[PhotoSync](https://sinhsac.github.io/photosync/)**
 - **[Canon SELPHY CP720](https://sinhsac.github.io/canon-selphy-cp720/)**
 - **[Android Folder Cleaner](https://sinhsac.github.io/android-cleaner/)**
+- **[Document to Markdown](https://sinhsac.github.io/document-to-markdown/)**
+- **[My Cam Control](https://sinhsac.github.io/my-cam-control/)**
 
 ## Adding a Dedicated Guide to Any Repository
 

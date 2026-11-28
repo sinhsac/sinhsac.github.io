@@ -37,7 +37,7 @@
             <h2>Featured Project Guides</h2>
             <p>Flagship applications with dedicated GitHub Pages documentation sites, walkthroughs, CLI references, and troubleshooting guides.</p>
           </div>
-          <span class="doc-badge">6 Dedicated Guide Sites</span>
+          <span class="doc-badge" id="featured-count-badge">Dedicated Guide Sites</span>
         </div>
         <div class="featured-grid" id="featured-grid"></div>
       </div>
@@ -91,6 +91,8 @@
 
       // Stats
       const flagshipCount = catalog.projects.filter((p) => p.hasDedicatedDocs).length;
+      const featuredBadge = document.getElementById("featured-count-badge");
+      if (featuredBadge) featuredBadge.textContent = flagshipCount + " Dedicated Guide Sites";
       document.getElementById("hub-stats").innerHTML = `
         <span><strong>${catalog.projects.length}</strong> Public Repositories</span>
         <span><strong>${flagshipCount}</strong> Dedicated Guide Sites</span>
