@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sinhsac — Open-Source Projects &amp; Documentation Hub</title>
+  <meta name="description" content="Central documentation portal and interactive guides for all sinhsac open-source repositories, desktop apps, self-hosted tools, and sibling web apps." />
+  <link rel="stylesheet" href="./assets/shared.css" />
+  <script>
+    (function(){try{var t=localStorage.getItem("sinhsac-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+</head>
+<body data-page="hub">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hub-hero">
+      <div class="hub-container">
+        <div class="hero-eyebrow">Open-Source Documentation Portal · sinhsac.github.io</div>
+        <h1>Practical Software, Tools &amp; Complete Usage Guides</h1>
+        <p class="hero-lead">
+          One unified home for all <strong>sinhsac</strong> repositories — offline desktop utilities, self-hosted web apps, Rust P2P sync engines, Android tools, and backend references. Every project includes a dedicated guide or live documentation reader.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#featured">Explore Featured Guides ↓</a>
+          <a class="btn" href="#directory">Browse All 24 Repositories</a>
+          <a class="btn" href="https://github.com/sinhsac" target="_blank" rel="noopener">GitHub Profile ↗</a>
+        </div>
+        <div class="hero-stats" id="hub-stats"></div>
+      </div>
+    </section>
+
+    <section class="hub-section" id="featured">
+      <div class="hub-container">
+        <div class="section-header">
+          <div>
+            <h2>Featured Project Guides</h2>
+            <p>Flagship applications with dedicated GitHub Pages documentation sites, walkthroughs, CLI references, and troubleshooting guides.</p>
+          </div>
+          <span class="doc-badge">6 Dedicated Guide Sites</span>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="hub-section" id="directory">
+      <div class="hub-container">
+        <div class="section-header">
+          <div>
+            <h2>All Public Repositories</h2>
+            <p>Filter by category or search by keyword. Flagship projects open their dedicated guide site; all other repositories open in the live Guide Reader.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter repositories by category"></div>
+          <div class="filter-search">
+            <input type="search" id="directory-search" placeholder="Filter by name, language, or topic..." aria-label="Filter repositories" />
+          </div>
+        </div>
+        <div class="repo-grid" id="repo-grid"></div>
+      </div>
+    </section>
+
+    <section class="hub-section" id="ecosystem">
+      <div class="hub-container">
+        <div class="section-header">
+          <div>
+            <h2>Sibling Ecosystem</h2>
+            <p>Companion client-side web apps and published open-source packages maintained across our sister GitHub organizations.</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0 0 14px;font-size:1.05rem;color:var(--text-secondary);">Live Web Applications</h3>
+        <div class="ecosystem-grid" id="eco-apps-grid" style="margin-bottom:28px;"></div>
+
+        <h3 style="margin:0 0 14px;font-size:1.05rem;color:var(--text-secondary);">Open-Source Packages &amp; Libraries</h3>
+        <div class="ecosystem-grid" id="eco-packages-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="./data/projects.js"></script>
+  <script src="./assets/guide-shell.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const catalog = window.SINHSAC_CATALOG;
+      const esc = window.SinhsacShell.escapeHtml;
+
+      // Stats
+      const flagshipCount = catalog.projects.filter((p) => p.hasDedicatedDocs).length;
+      document.getElementById("hub-stats").innerHTML = `
+        <span><strong>${catalog.projects.length}</strong> Public Repositories</span>
+        <span><strong>${flagshipCount}</strong> Dedicated Guide Sites</span>
+        <span><strong>${catalog.ecosystem.apps.length}</strong> Live Web Apps</span>
+        <span><strong>${catalog.ecosystem.packages.length}</strong> Published Packages</span>
+      `;
+
+      // Featured Grid
+      const featuredEl = document.getElementById("featured-grid");
+      featuredEl.innerHTML = catalog.projects
+        .filter((p) => p.hasDedicatedDocs)
+        .map((p) => {
+          const guideUrl = catalog.getGuideUrl(p);
+          const repoUrl = catalog.getRepoUrl(p.repo);
+          const releasesBtn = p.hasReleases
+            ? `<a class="btn btn-sm" href="${esc(catalog.getReleasesUrl(p.repo))}" target="_blank" rel="noopener">Releases ↗</a>`
+            : "";
+          return `
+            <article class="project-card featured">
+              <div>
+                <div class="card-meta">
+                  <span class="lang-pill"><span class="lang-dot" style="background:${esc(p.langColor)}"></span>${esc(p.language)}</span>
+                  <span class="doc-badge">${esc(p.badge || "Dedicated Guide")}</span>
+                </div>
+                <h3><a href="${esc(guideUrl)}">${esc(p.title)}</a></h3>
+                <p class="card-tagline">${esc(p.tagline)}</p>
+                <p class="card-desc">${esc(p.description)}</p>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-primary btn-sm" href="${esc(guideUrl)}">Read Guide →</a>
+                <a class="btn btn-sm" href="${esc(repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>
+                ${releasesBtn}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Directory Filter + Cards
+      let activeCategory = "all";
+      const tabsEl = document.getElementById("filter-tabs");
+      const searchInput = document.getElementById("directory-search");
+      const repoGrid = document.getElementById("repo-grid");
+
+      const tabDefs = [
+        { id: "all", label: "All (" + catalog.projects.length + ")" },
+        ...catalog.categories.map((c) => ({
+          id: c.id,
+          label: c.shortLabel + " (" + catalog.projects.filter((p) => p.category === c.id).length + ")"
+        }))
+      ];
+
+      function renderTabs() {
+        tabsEl.innerHTML = tabDefs
+          .map(
+            (t) =>
+              `<button type="button" class="filter-tab${t.id === activeCategory ? " active" : ""}" data-cat="${esc(t.id)}" role="tab" aria-selected="${t.id === activeCategory}">${esc(t.label)}</button>`
+          )
+          .join("");
+        tabsEl.querySelectorAll(".filter-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            renderTabs();
+            renderDirectory();
+          });
+        });
+      }
+
+      function renderDirectory() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const filtered = catalog.projects.filter((p) => {
+          if (activeCategory !== "all" && p.category !== activeCategory) return false;
+          if (!q) return true;
+          const hay = [p.title, p.repo, p.tagline, p.description, p.language, ...(p.tags || [])].join(" ").toLowerCase();
+          return q.split(/\s+/).every((token) => hay.includes(token));
+        });
+
+        if (!filtered.length) {
+          repoGrid.innerHTML = `<div class="empty-state">No repositories match "<strong>${esc(searchInput.value)}</strong>". Try clearing the filter.</div>`;
+          return;
+        }
+
+        repoGrid.innerHTML = filtered
+          .map((p) => {
+            const guideUrl = catalog.getGuideUrl(p);
+            const repoUrl = catalog.getRepoUrl(p.repo);
+            const badgeHtml = p.hasDedicatedDocs
+              ? `<span class="doc-badge">Dedicated Site</span>`
+              : `<span class="doc-badge subtle">README Guide</span>`;
+            return `
+              <article class="project-card">
+                <div>
+                  <div class="card-meta">
+                    <span class="lang-pill"><span class="lang-dot" style="background:${esc(p.langColor)}"></span>${esc(p.language)}</span>
+                    ${badgeHtml}
+                  </div>
+                  <h3><a href="${esc(guideUrl)}">${esc(p.title)}</a></h3>
+                  <p class="card-desc" style="margin-bottom:14px;">${esc(p.tagline)}</p>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-sm${p.hasDedicatedDocs ? " btn-primary" : ""}" href="${esc(guideUrl)}">Open Guide →</a>
+                  <a class="btn btn-sm" href="${esc(repoUrl)}" target="_blank" rel="noopener">Repo ↗</a>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // Hash deep-link support (#cat-backend-net, etc.)
+      function applyCategoryHash() {
+        const m = (window.location.hash || "").match(/^#cat-([a-z-]+)$/);
+        if (m && tabDefs.some((t) => t.id === m[1])) {
+          activeCategory = m[1];
+          renderTabs();
+          renderDirectory();
+          const dir = document.getElementById("directory");
+          if (dir) dir.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      searchInput.addEventListener("input", renderDirectory);
+      window.addEventListener("hashchange", applyCategoryHash);
+      renderTabs();
+      renderDirectory();
+      applyCategoryHash();
+
+      // Ecosystem Grids
+      document.getElementById("eco-apps-grid").innerHTML = catalog.ecosystem.apps
+        .map(
+          (a) => `
+          <a class="eco-card" href="${esc(a.url)}" target="_blank" rel="noopener">
+            <div>
+              <div class="eco-card-top">
+                <strong>${esc(a.name)} ↗</strong>
+                <span class="doc-badge subtle">${esc(a.badge)}</span>
+              </div>
+              <p>${esc(a.description)}</p>
+            </div>
+          </a>`
+        )
+        .join("");
+
+      document.getElementById("eco-packages-grid").innerHTML = catalog.ecosystem.packages
+        .map(
+          (pkg) => `
+          <a class="eco-card" href="${esc(pkg.url)}" target="_blank" rel="noopener">
+            <div>
+              <div class="eco-card-top">
+                <strong>${esc(pkg.name)} ↗</strong>
+                <span class="doc-badge subtle">${esc(pkg.badge)}</span>
+              </div>
+              <p>${esc(pkg.description)}</p>
+            </div>
+          </a>`
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>

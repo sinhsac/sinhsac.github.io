@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide Reader — sinhsac.github.io</title>
+  <meta name="description" content="Live Markdown documentation viewer for sinhsac GitHub repositories." />
+  <link rel="stylesheet" href="./assets/shared.css" />
+  <script>
+    (function(){try{var t=localStorage.getItem("sinhsac-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+  </script>
+</head>
+<body data-page="viewer">
+  <header id="site-header"></header>
+
+  <div class="docs-layout">
+    <aside id="docs-sidebar"></aside>
+
+    <main class="docs-main">
+      <div class="doc-hero" id="viewer-hero">
+        <div class="doc-breadcrumbs">
+          <a href="./index.html">sinhsac.github.io</a>
+          <span>/</span>
+          <span id="crumb-repo">Guide Reader</span>
+        </div>
+        <h1 id="viewer-title">Loading documentation...</h1>
+        <p class="doc-lead" id="viewer-tagline"></p>
+        <div class="doc-badges" id="viewer-badges"></div>
+        <div class="doc-hero-actions" id="viewer-actions"></div>
+      </div>
+
+      <div id="dedicated-banner"></div>
+      <article class="doc-article" id="doc-content">
+        <p>Fetching README.md from GitHub...</p>
+      </article>
+
+      <div id="doc-footer-nav"></div>
+    </main>
+
+    <aside id="docs-toc"></aside>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="./data/projects.js"></script>
+  <script>
+    // Set data-current-repo BEFORE guide-shell.js runs so sidebar highlights the active repo
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const repo = (params.get("repo") || "").replace(/[^a-zA-Z0-9._-]/g, "");
+      if (repo) {
+        document.body.setAttribute("data-current-repo", repo);
+      }
+    })();
+  </script>
+  <script src="./assets/guide-shell.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const catalog = window.SINHSAC_CATALOG;
+      const shell = window.SinhsacShell;
+      const esc = shell.escapeHtml;
+
+      const params = new URLSearchParams(window.location.search);
+      const repoName = (params.get("repo") || "").replace(/[^a-zA-Z0-9._-]/g, "");
+      const contentEl = document.getElementById("doc-content");
+
+      if (!repoName) {
+        document.getElementById("viewer-title").textContent = "Select a Repository Guide";
+        document.getElementById("viewer-tagline").textContent =
+          "Pick any repository from the sidebar or return to the main directory.";
+        contentEl.innerHTML = `<p><a class="btn btn-primary" href="${esc(catalog.getHubHomeUrl())}">Browse All 24 Repositories →</a></p>`;
+        return;
+      }
+
+      const project = catalog.findProject(repoName);
+      const title = project ? project.title : repoName;
+      const tagline = project ? project.tagline : "Live documentation loaded from github.com/sinhsac/" + repoName;
+      const defaultBranch = project ? project.branch : "main";
+      const repoUrl = catalog.getRepoUrl(repoName);
+
+      document.title = title + " — sinhsac Docs";
+      document.getElementById("crumb-repo").textContent = repoName;
+      document.getElementById("viewer-title").textContent = title;
+      document.getElementById("viewer-tagline").textContent = tagline;
+
+      const badges = [];
+      if (project) {
+        badges.push(`<span class="pill"><span class="lang-dot" style="background:${esc(project.langColor)}"></span>${esc(project.language)}</span>`);
+      }
+      badges.push(`<span class="pill">Branch: ${esc(defaultBranch)}</span>`);
+      badges.push(`<span class="pill">Live README Viewer</span>`);
+      document.getElementById("viewer-badges").innerHTML = badges.join("");
+
+      const actions = [
+        `<a class="btn btn-primary btn-sm" href="${esc(repoUrl)}" target="_blank" rel="noopener">View Repository on GitHub ↗</a>`,
+        `<a class="btn btn-sm" href="${esc(repoUrl + "/issues")}" target="_blank" rel="noopener">Issues ↗</a>`
+      ];
+      if (project && project.hasDedicatedDocs) {
+        const dedicatedUrl = catalog.getGuideUrl(project);
+        actions.unshift(`<a class="btn btn-primary btn-sm" href="${esc(dedicatedUrl)}">Open Dedicated Guide Site →</a>`);
+        document.getElementById("dedicated-banner").innerHTML = `
+          <div class="callout">
+            <div class="callout-title">Dedicated Guide Available</div>
+            <p><strong>${esc(title)}</strong> has a full standalone documentation site with curated walkthroughs and screenshots at <a href="${esc(dedicatedUrl)}">${esc(dedicatedUrl)}</a>.</p>
+          </div>
+        `;
+      }
+      document.getElementById("viewer-actions").innerHTML = actions.join("");
+
+      function fallbackMarkdown(md) {
+        const safe = esc(md);
+        return "<pre><code>" + safe + "</code></pre>";
+      }
+
+      function rewriteRelativeUrls(container, branch) {
+        const rawBase = "https://raw.githubusercontent.com/sinhsac/" + repoName + "/" + branch + "/";
+        const blobBase = "https://github.com/sinhsac/" + repoName + "/blob/" + branch + "/";
+
+        container.querySelectorAll("img[src]").forEach((img) => {
+          const src = img.getAttribute("src") || "";
+          if (!/^(https?:|data:|\/)/i.test(src)) {
+            img.setAttribute("src", rawBase + src.replace(/^\.\//, ""));
+          }
+        });
+
+        container.querySelectorAll("a[href]").forEach((a) => {
+          const href = a.getAttribute("href") || "";
+          if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:)/i.test(href)) return;
+          a.setAttribute("href", blobBase + href.replace(/^\.\//, ""));
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener");
+        });
+      }
+
+      async function fetchReadme() {
+        const branchesToTry = Array.from(new Set([defaultBranch, "main", "master"]));
+        let md = null;
+        let resolvedBranch = defaultBranch;
+
+        for (const br of branchesToTry) {
+          const url = "https://raw.githubusercontent.com/sinhsac/" + repoName + "/" + br + "/README.md";
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              md = await res.text();
+              resolvedBranch = br;
+              break;
+            }
+          } catch (_) {
+            // try next branch
+          }
+        }
+
+        if (md === null) {
+          contentEl.innerHTML = `
+            <div class="callout callout-warn">
+              <div class="callout-title">Could not load README.md</div>
+              <p>Unable to fetch <code>README.md</code> from <code>sinhsac/${esc(repoName)}</code>. You can view the repository directly on <a href="${esc(repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (window.marked && typeof window.marked.parse === "function") {
+          window.marked.setOptions({ gfm: true, breaks: false });
+          contentEl.innerHTML = window.marked.parse(md);
+        } else {
+          contentEl.innerHTML = fallbackMarkdown(md);
+        }
+
+        // Remove duplicate top H1 if it matches hero title
+        const firstH1 = contentEl.querySelector("h1");
+        if (firstH1 && firstH1 === contentEl.firstElementChild) {
+          firstH1.remove();
+        }
+
+        rewriteRelativeUrls(contentEl, resolvedBranch);
+        shell.enhanceArticle(contentEl);
+        shell.renderDocFooterNav(catalog, repoName);
+      }
+
+      fetchReadme();
+    })();
+  </script>
+</body>
+</html>
