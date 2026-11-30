@@ -11,7 +11,7 @@ This repository powers both the main portal and the shared navigation shell load
 
 | File | Role |
 | :--- | :--- |
-| `index.html` | Main landing portal with Featured Guides, filterable 24-repository directory, and Sibling Ecosystem showcase. |
+| `index.html` | Main landing portal with Featured Guides, filterable 25-repository directory, and Sibling Ecosystem showcase. |
 | `guide.html` | Universal README documentation viewer (`?repo=<name>`) with live TOC, heading anchors, relative asset rewriting, and copy-code buttons. |
 | `data/projects.js` | Single source of truth for all repositories, branches, categories, and sibling ecosystem links. |
 | `assets/shared.css` | Shared light/dark responsive design system loaded by the hub and all per-repo `/docs` sites. |
@@ -21,6 +21,7 @@ This repository powers both the main portal and the shared navigation shell load
 
 Each flagship repository publishes its own static guide from `/docs` and inherits the unified menu and theme from `https://sinhsac.github.io/assets/`:
 
+- **[Android Camera MCP](https://sinhsac.github.io/android-camera-mcp/)**
 - **[Where Is My PDF](https://sinhsac.github.io/where-is-my-pdf/)**
 - **[Auto Payment](https://sinhsac.github.io/auto-payment/)**
 - **[Auto Payment Android](https://sinhsac.github.io/auto-payment-android/)**

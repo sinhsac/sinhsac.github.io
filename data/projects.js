@@ -32,7 +32,22 @@
   ];
 
   const projects = [
-    // === 6 Flagship Repositories (Dedicated GitHub Pages Guides) ===
+    // === 7 Flagship Repositories (Dedicated GitHub Pages Guides) ===
+    {
+      repo: "android-camera-mcp",
+      title: "Android Camera MCP",
+      tagline: "Turn any Android phone into a LAN-first remote camera for AI agents via MCP.",
+      description:
+        "Pairs a Kotlin / CameraX foreground service agent with a decoupled Python asyncio TCP gateway daemon and MCP server, giving Claude Desktop, Cursor, and Kiro 10 camera capture and hardware control tools with zero cloud dependency.",
+      category: "flagship",
+      language: "Kotlin / Python",
+      langColor: "#7f52ff",
+      branch: "main",
+      hasDedicatedDocs: true,
+      hasReleases: true,
+      badge: "MCP · CameraX · v0.2.0",
+      tags: ["mcp", "mcp-server", "android", "camera", "camerax", "kotlin", "python", "ai-agents", "claude", "cursor", "kiro", "lan", "apk"]
+    },
     {
       repo: "where-is-my-pdf",
       title: "Where Is My PDF",

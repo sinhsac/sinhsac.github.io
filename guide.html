@@ -70,7 +70,7 @@
         document.getElementById("viewer-title").textContent = "Select a Repository Guide";
         document.getElementById("viewer-tagline").textContent =
           "Pick any repository from the sidebar or return to the main directory.";
-        contentEl.innerHTML = `<p><a class="btn btn-primary" href="${esc(catalog.getHubHomeUrl())}">Browse All 24 Repositories →</a></p>`;
+        contentEl.innerHTML = `<p><a class="btn btn-primary" href="${esc(catalog.getHubHomeUrl())}">Browse All ${catalog.projects.length} Repositories →</a></p>`;
         return;
       }
 

@@ -349,7 +349,7 @@
       <div class="search-modal" role="dialog" aria-modal="true" aria-label="Quick search">
         <div class="search-modal-input-wrap">
           ${searchIcon()}
-          <input type="text" class="search-modal-input" id="global-search-input" placeholder="Search 24 repositories, guides, languages, or ecosystem apps..." autocomplete="off" />
+          <input type="text" class="search-modal-input" id="global-search-input" placeholder="Search ${catalog.projects.length} repositories, guides, languages, or ecosystem apps..." autocomplete="off" />
           <span class="kbd">ESC</span>
         </div>
         <div class="search-modal-results" id="global-search-results"></div>
