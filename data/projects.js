@@ -38,15 +38,15 @@
       title: "Android Camera MCP",
       tagline: "Turn any Android phone into a LAN-first remote camera for AI agents via MCP.",
       description:
-        "Pairs a Kotlin / CameraX foreground service agent with a decoupled Python asyncio TCP gateway daemon and MCP server, giving Claude Desktop, Cursor, and Kiro 10 camera capture and hardware control tools with zero cloud dependency.",
+        "Pairs a Kotlin / CameraX foreground service agent (with offline ML Kit OCR, barcode scanning, and phone-side ROI crop) with a decoupled Python asyncio TCP gateway daemon and 15 MCP tools for Antigravity, Claude, Cursor, and Kiro with zero cloud dependency.",
       category: "flagship",
       language: "Kotlin / Python",
       langColor: "#7f52ff",
       branch: "main",
       hasDedicatedDocs: true,
       hasReleases: true,
-      badge: "MCP · CameraX · v0.2.0",
-      tags: ["mcp", "mcp-server", "android", "camera", "camerax", "kotlin", "python", "ai-agents", "claude", "cursor", "kiro", "lan", "apk"]
+      badge: "MCP · CameraX · v0.5.0",
+      tags: ["mcp", "mcp-server", "android", "camera", "camerax", "mlkit", "ocr", "kotlin", "python", "ai-agents", "antigravity", "claude", "cursor", "kiro", "lan", "apk"]
     },
     {
       repo: "where-is-my-pdf",

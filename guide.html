@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Guide Reader — sinhsac.github.io</title>
   <meta name="description" content="Live Markdown documentation viewer for sinhsac GitHub repositories." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://sinhsac.github.io/guide.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="stylesheet" href="./assets/shared.css" />
   <script>
     (function(){try{var t=localStorage.getItem("sinhsac-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
@@ -81,6 +84,8 @@
       const repoUrl = catalog.getRepoUrl(repoName);
 
       document.title = title + " — sinhsac Docs";
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", tagline);
       document.getElementById("crumb-repo").textContent = repoName;
       document.getElementById("viewer-title").textContent = title;
       document.getElementById("viewer-tagline").textContent = tagline;
