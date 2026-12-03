@@ -3,6 +3,7 @@
 
   const THEME_KEY = "sinhsac-theme";
   const GTM_ID = "GTM-K5X6ZVZL";
+  const GOATCOUNTER_BASE = "https://sinhsac.goatcounter.com";
 
   function initGoogleTagManager() {
     if (window.__sinhsacGtmLoaded) return;
@@ -24,7 +25,46 @@
     }
   }
 
+  function getGoatCounterPath(fallbackPath) {
+    let p = fallbackPath;
+    if (!p) {
+      let loc = window.location;
+      const canonical = document.querySelector('link[rel="canonical"][href]');
+      if (canonical) {
+        const a = document.createElement("a");
+        a.href = canonical.href;
+        if (a.hostname.replace(/^www\./, "") === window.location.hostname.replace(/^www\./, "")) {
+          loc = a;
+        }
+      }
+      p = loc.pathname || "/";
+    }
+    if (/\/guide\.html$/i.test(p)) {
+      const repo = (new URLSearchParams(window.location.search).get("repo") || "").replace(/[^a-zA-Z0-9._-]/g, "");
+      if (repo) return "/guide/" + repo;
+    }
+    return p;
+  }
+
+  function initGoatCounter() {
+    if (window.__sinhsacGcLoaded) return;
+    window.__sinhsacGcLoaded = true;
+    window.goatcounter = window.goatcounter || {};
+    if (!window.goatcounter.path) {
+      window.goatcounter.path = function (p) {
+        return getGoatCounterPath(p);
+      };
+    }
+    if (document.querySelector("script[data-goatcounter]")) return;
+    const gcScript = document.createElement("script");
+    gcScript.setAttribute("data-goatcounter", GOATCOUNTER_BASE + "/count");
+    gcScript.async = true;
+    gcScript.src = "https://gc.zgo.at/count.js";
+    (document.head || document.body || document.documentElement).appendChild(gcScript);
+  }
+
   initGoogleTagManager();
+  initGoatCounter();
 
   function getPreferredTheme() {
     try {
@@ -83,6 +123,10 @@
 
   function chevronIcon() {
     return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  }
+
+  function eyeIcon() {
+    return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
   }
 
   function renderHeader(catalog, currentRepo) {
@@ -351,8 +395,9 @@
     footer.className = "site-footer";
     footer.innerHTML = `
       <div class="footer-inner">
-        <div>
-          <strong>sinhsac.github.io</strong> — Open-source documentation hub &amp; project guides.
+        <div class="footer-meta">
+          <span><strong>sinhsac.github.io</strong> — Open-source documentation hub &amp; project guides.</span>
+          <span class="footer-views" id="footer-visitor-count" hidden></span>
         </div>
         <div class="footer-links">
           <a href="${escapeHtml(catalog.getHubHomeUrl())}">Home</a>
@@ -362,6 +407,40 @@
         </div>
       </div>
     `;
+  }
+
+  function fetchGoatCounterJson(path) {
+    return fetch(GOATCOUNTER_BASE + "/counter/" + encodeURIComponent(path) + ".json")
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+  }
+
+  function loadVisitorCounts() {
+    const footerEl = document.getElementById("footer-visitor-count");
+    const hubStatsEl = document.getElementById("hub-stats");
+    if (!footerEl && !hubStatsEl) return;
+
+    const pagePath = getGoatCounterPath();
+    Promise.all([fetchGoatCounterJson(pagePath), fetchGoatCounterJson("TOTAL")]).then(([pageData, totalData]) => {
+      const pageCount = pageData && pageData.count ? String(pageData.count) : "";
+      const totalCount = totalData && totalData.count ? String(totalData.count) : "";
+      if (!pageCount && !totalCount) return;
+
+      if (footerEl) {
+        const parts = [];
+        if (pageCount) parts.push(`Page: <strong>${escapeHtml(pageCount)}</strong>`);
+        if (totalCount) parts.push(`Total: <strong>${escapeHtml(totalCount)}</strong>`);
+        footerEl.innerHTML = `${eyeIcon()}<span>${parts.join(" · ")}</span>`;
+        footerEl.hidden = false;
+      }
+
+      if (hubStatsEl && totalCount && !document.getElementById("hub-stat-visits")) {
+        const stat = document.createElement("span");
+        stat.id = "hub-stat-visits";
+        stat.innerHTML = `<strong>${escapeHtml(totalCount)}</strong> Total Views`;
+        hubStatsEl.appendChild(stat);
+      }
+    });
   }
 
   function initSearchModal(catalog) {
@@ -658,6 +737,7 @@
     renderSidebar(catalog, currentRepo);
     renderFooter(catalog);
     initSearchModal(catalog);
+    setTimeout(loadVisitorCounts, 600);
 
     if (pageType === "guide") {
       enhanceArticle(document.getElementById("doc-content"));
