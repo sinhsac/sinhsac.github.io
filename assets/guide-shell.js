@@ -2,6 +2,29 @@
   "use strict";
 
   const THEME_KEY = "sinhsac-theme";
+  const GTM_ID = "GTM-K5X6ZVZL";
+
+  function initGoogleTagManager() {
+    if (window.__sinhsacGtmLoaded) return;
+    if (document.querySelector('script[src*="googletagmanager.com/gtm.js?id=' + GTM_ID + '"]')) {
+      window.__sinhsacGtmLoaded = true;
+      return;
+    }
+    window.__sinhsacGtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    const firstScript = document.getElementsByTagName("script")[0];
+    const gtmScript = document.createElement("script");
+    gtmScript.async = true;
+    gtmScript.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(gtmScript, firstScript);
+    } else if (document.head) {
+      document.head.appendChild(gtmScript);
+    }
+  }
+
+  initGoogleTagManager();
 
   function getPreferredTheme() {
     try {
