@@ -32,7 +32,22 @@
   ];
 
   const projects = [
-    // === 7 Flagship Repositories (Dedicated GitHub Pages Guides) ===
+    // === 8 Flagship Repositories (Dedicated GitHub Pages Guides) ===
+    {
+      repo: "vieneu-studio",
+      title: "VieNeu Studio",
+      tagline: "Self-hosted Vietnamese AI Voice Studio, Pro LoRA Audio Slicer & OpenAI TTS API.",
+      description:
+        "Modern FastAPI + React 19 voice studio powered by VieNeu-TTS v3 (48 kHz) with 7 workspaces: TTS Studio, Multi-Speaker Podcast, Audiobook MP3 + playlist.json exporter, SRT Video Dubbing, Voice Lab cloning, DAW-style Pro Fine-tune Audio Slicer with live sea-g2p checks, and built-in OpenAI /v1/audio/speech API over Docker CPU/ONNX or CUDA GPU.",
+      category: "flagship",
+      language: "Python / React",
+      langColor: "#4f46e5",
+      branch: "main",
+      hasDedicatedDocs: true,
+      hasReleases: false,
+      badge: "Docker CPU/GPU · OpenAI API",
+      tags: ["tts", "vietnamese-tts", "vieneu-tts", "voice-cloning", "audio-slicer", "lora", "finetune", "openai-api", "audiobook", "video-dubbing", "fastapi", "react", "docker", "onnx", "cuda", "self-hosted"]
+    },
     {
       repo: "android-camera-mcp",
       title: "Android Camera MCP",
