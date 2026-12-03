@@ -44,8 +44,8 @@
       langColor: "#4f46e5",
       branch: "main",
       hasDedicatedDocs: true,
-      hasReleases: false,
-      badge: "Docker CPU/GPU · OpenAI API",
+      hasReleases: true,
+      badge: "v1.0.0 · Docker CPU/GPU · OpenAI API",
       tags: ["tts", "vietnamese-tts", "vieneu-tts", "voice-cloning", "audio-slicer", "lora", "finetune", "openai-api", "audiobook", "video-dubbing", "fastapi", "react", "docker", "onnx", "cuda", "self-hosted"]
     },
     {
