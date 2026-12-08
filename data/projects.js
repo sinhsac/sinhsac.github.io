@@ -32,7 +32,23 @@
   ];
 
   const projects = [
-    // === 8 Flagship Repositories (Dedicated GitHub Pages Guides) ===
+    // === Flagship Repositories (Dedicated Documentation / Cloud Portals) ===
+    {
+      repo: "php-mongo-jwt-api",
+      title: "Dynamic API Platform",
+      tagline: "Production-hardened Dynamic REST API Platform & BaaS in PHP 8 + MongoDB (Free Cloud at hotrogiaiphapso.info).",
+      description:
+        "Spin up dynamic CRUD collections, strict JSON Schemas, Auto-TTL, domain-whitelisted Public API Keys, Headless CMS reads, anti-spam Hosted Forms, Telegram/HMAC Webhooks, SMTP/DKIM email, and a 5-layer Pre-DB Anti-DDoS shield — paired with 4 official SDKs (TS/JS, PHP, Python, Java).",
+      category: "flagship",
+      language: "PHP 8 / MongoDB",
+      langColor: "#4f46e5",
+      branch: "main",
+      hasDedicatedDocs: true,
+      customGuideUrl: "https://hotrogiaiphapso.info",
+      hasReleases: false,
+      badge: "Live Cloud · OpenAPI 3.1 · 4 SDKs",
+      tags: ["api", "rest-api", "baas", "php", "mongodb", "jwt", "headless-cms", "analytics", "webhooks", "telegram", "anti-ddos", "smtp", "dkim", "openapi", "sdk"]
+    },
     {
       repo: "vieneu-studio",
       title: "VieNeu Studio",
@@ -228,7 +244,67 @@
       tags: ["markdown", "novels", "reading", "archive", "offline"]
     },
 
-    // === Backend, Networking & Automation (6) ===
+    // === Backend, Networking & Automation ===
+    {
+      repo: "dynamic-api-sdk",
+      title: "Dynamic API SDK (TS / JS)",
+      tagline: "Official zero-dependency TypeScript/JavaScript SDK for Dynamic API Platform (Browser, Node 18+, CDN).",
+      description:
+        "Ships ESM, CJS, full TypeScript declarations, and a <14 KB minified Browser CDN bundle with sendBeacon tracking, buffered EventQueue, SPA auto-pageviews, Headless CMS read, fluent CRUD collections, and automatic retries.",
+      category: "backend-net",
+      language: "TypeScript",
+      langColor: "#3178c6",
+      branch: "main",
+      hasDedicatedDocs: false,
+      hasReleases: true,
+      badge: "v1.0.0 · npm / CDN · 0 deps",
+      tags: ["sdk", "typescript", "javascript", "dynamic-api", "rest-api", "analytics", "headless-cms", "browser", "nodejs", "zero-dependencies"]
+    },
+    {
+      repo: "dynamic-api-php",
+      title: "Dynamic API PHP SDK",
+      tagline: "Official zero-dependency PHP 8.1+ SDK for Dynamic API Platform (Laravel, WordPress, Symfony).",
+      description:
+        "PSR-4 Composer library built on native ext-curl & ext-json with fluent collection CRUD, auto-chunked batch ingest, Headless CMS reads, multi-project workspaces, and typed DynamicApiException.",
+      category: "backend-net",
+      language: "PHP",
+      langColor: "#4f5d95",
+      branch: "main",
+      hasDedicatedDocs: false,
+      hasReleases: true,
+      badge: "v1.0.0 · Composer · 0 deps",
+      tags: ["sdk", "php", "composer", "laravel", "wordpress", "dynamic-api", "rest-api", "zero-dependencies"]
+    },
+    {
+      repo: "dynamic-api-python",
+      title: "Dynamic API Python SDK",
+      tagline: "Official zero-dependency Python 3.9+ SDK for Dynamic API Platform (FastAPI, Django, Flask).",
+      description:
+        "PEP 561 typed Python client built on standard-library urllib with fluent collections, auto-chunked batch ingest, Headless CMS reads, exponential-backoff retries, and GitHub Release wheels.",
+      category: "backend-net",
+      language: "Python",
+      langColor: "#3572a5",
+      branch: "main",
+      hasDedicatedDocs: false,
+      hasReleases: true,
+      badge: "v1.0.0 · pip / wheel · 0 deps",
+      tags: ["sdk", "python", "pypi", "fastapi", "django", "dynamic-api", "rest-api", "zero-dependencies"]
+    },
+    {
+      repo: "dynamic-api-java",
+      title: "Dynamic API Java SDK",
+      tagline: "Official Java 11+ SDK for Dynamic API Platform (Spring Boot, Maven, Gradle, JitPack).",
+      description:
+        "Builder-based JVM client powered by JDK 11 HttpClient and Gson with fluent QueryOptions & CollectionClient, batch chunking, automatic retries, and Maven/JitPack JAR releases.",
+      category: "backend-net",
+      language: "Java",
+      langColor: "#b07219",
+      branch: "main",
+      hasDedicatedDocs: false,
+      hasReleases: true,
+      badge: "v1.0.0 · Maven / JitPack",
+      tags: ["sdk", "java", "spring-boot", "maven", "gradle", "jitpack", "dynamic-api", "rest-api"]
+    },
     {
       repo: "document-to-markdown",
       title: "Document to Markdown",
@@ -419,6 +495,12 @@
   const ecosystem = {
     apps: [
       {
+        name: "Dynamic API Cloud",
+        url: "https://hotrogiaiphapso.info/",
+        description: "Free managed Dynamic REST API, Headless CMS, Public Analytics, Hosted Forms & Anti-DDoS Cloud Platform.",
+        badge: "API Cloud"
+      },
+      {
         name: "MD Helper",
         url: "https://mdhelper.github.io/",
         description: "Browser-based Markdown editor with Pro WYSIWYG mode, nested folders, Mermaid diagrams, and offline export.",
@@ -463,6 +545,30 @@
     ],
     packages: [
       {
+        name: "@sinhsac/dynamic-api-sdk",
+        url: "https://github.com/sinhsac/dynamic-api-sdk",
+        description: "Zero-dependency TypeScript/JavaScript SDK for Dynamic API Platform (ESM, CJS, Browser CDN & GitHub Packages).",
+        badge: "TS/JS · npm / CDN"
+      },
+      {
+        name: "sinhsac/dynamic-api-php",
+        url: "https://github.com/sinhsac/dynamic-api-php",
+        description: "Zero-dependency PHP 8.1+ Composer SDK for Dynamic API Platform (Laravel, WordPress, Symfony).",
+        badge: "PHP · Composer"
+      },
+      {
+        name: "sinhsac/dynamic-api-python",
+        url: "https://github.com/sinhsac/dynamic-api-python",
+        description: "Zero-dependency Python 3.9+ typed SDK & wheel for Dynamic API Platform (FastAPI, Django, automation).",
+        badge: "Python · pip / whl"
+      },
+      {
+        name: "sinhsac/dynamic-api-java",
+        url: "https://github.com/sinhsac/dynamic-api-java",
+        description: "Java 11+ SDK for Dynamic API Platform via JitPack, Maven & GitHub Packages (Spring Boot ready).",
+        badge: "Java · Maven / JAR"
+      },
+      {
         name: "hotroso/photovault",
         url: "https://pkg.go.dev/github.com/hotroso/photovault",
         repoUrl: "https://github.com/hotroso/photovault",
@@ -505,6 +611,9 @@
   }
 
   function getGuideUrl(project) {
+    if (project.customGuideUrl) {
+      return project.customGuideUrl;
+    }
     const base = getHubBase();
     if (project.hasDedicatedDocs) {
       // Dedicated per-repo GitHub Pages site at https://sinhsac.github.io/<repo>/
